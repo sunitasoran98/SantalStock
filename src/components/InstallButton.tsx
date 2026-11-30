@@ -28,7 +28,7 @@ export function InstallButton({ toast }: { toast?: (m: string) => void }) {
         data-tip="App install karein"
         className="hdr-tip flex items-center text-[#13203a] cursor-pointer bg-transparent border-0 p-0 group"
       >
-        <span className="w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-full bg-[#e8f6f3] text-[#0f766e] ring-1 ring-[#0f766e]/25 flex items-center justify-center shrink-0 transition-transform group-hover:-translate-y-0.5">
+        <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#e8f6f3] text-[#0f766e] ring-1 ring-[#0f766e]/25 flex items-center justify-center shrink-0 transition-transform group-hover:-translate-y-0.5">
           <Download className="w-[18px] h-[18px]" />
         </span>
       </button>

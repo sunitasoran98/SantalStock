@@ -157,7 +157,7 @@ export function Header({
 
         {/* Mini Search on sub-pages */}
         {isCompact && (
-          <div className="order-3 basis-full w-full max-w-[720px] mx-auto">
+          <div className="flex-1 min-w-[180px] max-w-[520px] order-3 basis-full lg:basis-auto lg:order-none">
             <SearchCapsule
               lang={lang}
               siteConfig={siteConfig}
@@ -173,7 +173,7 @@ export function Header({
         )}
 
         {/* Circular Tool Icons */}
-        <nav className="hdr-tip flex items-center gap-1.5 sm:gap-2 xl:gap-3 min-w-0 flex-1 flex-wrap justify-end max-w-full">
+        <nav className="hdr-tip flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap justify-end max-w-full">
           <InstallButton />
           <button
             type="button"
@@ -181,7 +181,7 @@ export function Header({
             aria-label="Dark mode" data-tip="Dark mode"
             className="hdr-tip flex items-center gap-2 text-[#13203a] text-[14px] leading-tight cursor-pointer bg-transparent border-0 p-0 group"
           >
-            <span className="w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-full bg-[#fff4d6] text-[#b7791f] ring-1 ring-[#011f43]/10 flex items-center justify-center text-lg shrink-0 transition-transform group-hover:-translate-y-0.5">
+            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#fff4d6] text-[#b7791f] ring-1 ring-[#011f43]/10 flex items-center justify-center text-lg shrink-0 transition-transform group-hover:-translate-y-0.5">
               {dark ? '☀️' : '🌙'}
             </span>
           </button>
@@ -192,7 +192,7 @@ export function Header({
             aria-label="Text size" data-tip="Text size"
             className="hdr-tip flex items-center gap-2 text-[#13203a] text-[14px] leading-tight cursor-pointer bg-transparent border-0 p-0 group"
           >
-            <span className="w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-full bg-[#e8f0ff] text-[#1f6fd1] ring-1 ring-[#011f43]/10 flex items-center justify-center text-sm font-extrabold shrink-0 transition-transform group-hover:-translate-y-0.5">
+            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#e8f0ff] text-[#1f6fd1] ring-1 ring-[#011f43]/10 flex items-center justify-center text-sm font-extrabold shrink-0 transition-transform group-hover:-translate-y-0.5">
               {['A', 'A+', 'A++'][fontSizeStep]}
             </span>
           </button>
@@ -204,7 +204,7 @@ export function Header({
               aria-label="Language" data-tip="Language"
               className="hdr-tip flex items-center gap-2 text-[#13203a] text-[14px] leading-tight cursor-pointer bg-transparent border-0 p-0 group"
             >
-              <span className="w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-full bg-[#e6f6ef] text-[#1b8a4b] ring-1 ring-[#011f43]/10 flex items-center justify-center text-base font-bold font-serif shrink-0 transition-transform group-hover:-translate-y-0.5">
+              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#e6f6ef] text-[#1b8a4b] ring-1 ring-[#011f43]/10 flex items-center justify-center text-base font-bold font-serif shrink-0 transition-transform group-hover:-translate-y-0.5">
                 {langShort}
               </span>
             </button>
@@ -235,7 +235,7 @@ export function Header({
             aria-label="About" data-tip="About"
             className="hdr-tip hidden sm:flex items-center text-[#13203a] cursor-pointer bg-transparent border-0 p-0 group"
           >
-            <span className="w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-full bg-[#f1e9ff] text-[#6b46c1] ring-1 ring-[#011f43]/10 flex items-center justify-center font-serif font-bold text-lg shrink-0 transition-transform group-hover:-translate-y-0.5">
+            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#f1e9ff] text-[#6b46c1] ring-1 ring-[#011f43]/10 flex items-center justify-center font-serif font-bold text-lg shrink-0 transition-transform group-hover:-translate-y-0.5">
               i
             </span>
           </button>
@@ -246,7 +246,7 @@ export function Header({
             aria-label="Advance search" data-tip="Advance search"
             className="hdr-tip flex items-center gap-2 text-[#13203a] text-[14px] leading-tight cursor-pointer bg-transparent border-0 p-0 group"
           >
-            <span className="w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-full bg-[#e3f4f8] text-[#0e7490] ring-1 ring-[#011f43]/10 flex items-center justify-center shrink-0 transition-transform group-hover:-translate-y-0.5">
+            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#e3f4f8] text-[#0e7490] ring-1 ring-[#011f43]/10 flex items-center justify-center shrink-0 transition-transform group-hover:-translate-y-0.5">
               <SlidersHorizontal className="w-4 h-4" />
             </span>
           </button>
@@ -257,7 +257,7 @@ export function Header({
             aria-label="AI search" data-tip="AI search"
             className="hdr-tip flex items-center gap-2 text-[#13203a] text-[14px] leading-tight cursor-pointer bg-transparent border-0 p-0 group"
           >
-            <span className="w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-full bg-gradient-to-br from-[#f2b8c6] to-[#a98fd6] text-[#011f43] flex items-center justify-center shrink-0 transition-transform group-hover:-translate-y-0.5">
+            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-[#f2b8c6] to-[#a98fd6] text-[#011f43] flex items-center justify-center shrink-0 transition-transform group-hover:-translate-y-0.5">
               <Sparkles className="w-5 h-5" />
             </span>
           </button>
@@ -268,7 +268,7 @@ export function Header({
             aria-label="Donate / Support" data-tip="Donate / Support"
             className="hdr-tip flex items-center text-[#13203a] cursor-pointer bg-transparent border-0 p-0 group"
           >
-            <span className="w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-full bg-gradient-to-br from-[#e11d48] to-[#f97316] text-white ring-1 ring-[#011f43]/10 flex items-center justify-center shrink-0 transition-transform group-hover:-translate-y-0.5 shadow-sm">
+            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-[#e11d48] to-[#f97316] text-white ring-1 ring-[#011f43]/10 flex items-center justify-center shrink-0 transition-transform group-hover:-translate-y-0.5 shadow-sm">
               <Heart className="w-4 h-4 fill-white" />
             </span>
           </button>
@@ -279,7 +279,7 @@ export function Header({
             aria-label="Lightbox" data-tip="Lightbox"
             className="hdr-tip flex items-center text-[#13203a] cursor-pointer bg-transparent border-0 p-0 group"
           >
-            <span className="w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-full bg-[#ffe9ec] text-[#d6262f] ring-1 ring-[#011f43]/10 flex items-center justify-center shrink-0 transition-transform group-hover:-translate-y-0.5">
+            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#ffe9ec] text-[#d6262f] ring-1 ring-[#011f43]/10 flex items-center justify-center shrink-0 transition-transform group-hover:-translate-y-0.5">
               <Heart className="w-4 h-4" />
             </span>
           </button>
@@ -290,7 +290,7 @@ export function Header({
             aria-label="Cart" data-tip="Cart"
             className="hdr-tip tip-end relative flex items-center text-[#13203a] cursor-pointer bg-transparent border-0 p-0 group"
           >
-            <span className="w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-full bg-[#fff0e3] text-[#e0730f] ring-1 ring-[#011f43]/10 flex items-center justify-center shrink-0 transition-transform group-hover:-translate-y-0.5">
+            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#fff0e3] text-[#e0730f] ring-1 ring-[#011f43]/10 flex items-center justify-center shrink-0 transition-transform group-hover:-translate-y-0.5">
               <ShoppingCart className="w-4 h-4" />
             </span>
             <span className="absolute -right-1 -top-1 bg-[#d6262f] text-white rounded-full text-[11px] font-bold min-w-[18px] h-[18px] px-1 flex items-center justify-center border-2 border-[#f5f8fd] tabular-nums">
@@ -306,7 +306,7 @@ export function Header({
                 aria-label="Account" data-tip={`${user.name.split(' ')[0]}${user.credits ? ` · ${user.credits} cr` : ''}`}
                 className="hdr-tip tip-end flex items-center gap-2 text-[#13203a] text-[14px] leading-tight cursor-pointer bg-transparent border-0 p-0 group"
               >
-                <span className="w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-full bg-[#e8f0ff] text-[#1f6fd1] ring-1 ring-[#011f43]/10 flex items-center justify-center shrink-0 transition-transform group-hover:-translate-y-0.5">
+                <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#e8f0ff] text-[#1f6fd1] ring-1 ring-[#011f43]/10 flex items-center justify-center shrink-0 transition-transform group-hover:-translate-y-0.5">
                   <UserIcon className="w-4 h-4" />
                 </span>
               </button>
@@ -319,7 +319,7 @@ export function Header({
                     aria-label="Admin dashboard" data-tip="Admin dashboard"
                     className="hdr-tip tip-end flex items-center gap-2 text-[#13203a] text-[14px] leading-tight cursor-pointer bg-transparent border-0 p-0 group"
                   >
-                    <span className="w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-full bg-[#e6f6ef] text-[#1b8a4b] ring-1 ring-[#011f43]/10 flex items-center justify-center shrink-0 transition-transform group-hover:-translate-y-0.5">
+                    <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#e6f6ef] text-[#1b8a4b] ring-1 ring-[#011f43]/10 flex items-center justify-center shrink-0 transition-transform group-hover:-translate-y-0.5">
                       <Shield className="w-4 h-4" />
                     </span>
                   </button>
@@ -329,7 +329,7 @@ export function Header({
                     type="button"
                     onClick={onToggleAdminMode}
                     data-tip={adminMode ? 'Admin Mode: ON' : 'Admin Mode: OFF'} aria-label="Admin Mode"
-                    className={`hdr-tip tip-end no-invert w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 inline-flex items-center justify-center rounded-full shrink-0 shadow cursor-pointer transition-all ${
+                    className={`hdr-tip tip-end no-invert w-8 h-8 sm:w-9 sm:h-9 inline-flex items-center justify-center rounded-full shrink-0 shadow cursor-pointer transition-all ${
                       adminMode
                         ? 'bg-[#d6262f] text-white ring-2 ring-[#d6262f]/40'
                         : 'bg-white text-[#011f43] border border-[#c5cfe0] hover:border-[#d6262f]'
@@ -351,7 +351,7 @@ export function Header({
                 aria-expanded={loginOpen}
                 aria-label="Login"
                 data-tip={loginOpen ? undefined : 'Login'}
-                className="hdr-tip tip-end w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-full bg-[#1f6fd1] hover:bg-[#185cb0] text-white flex items-center justify-center cursor-pointer border-0 shadow-[0_6px_14px_-6px_rgba(31,111,209,0.7)] transition"
+                className="hdr-tip tip-end w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1f6fd1] hover:bg-[#185cb0] text-white flex items-center justify-center cursor-pointer border-0 shadow-[0_6px_14px_-6px_rgba(31,111,209,0.7)] transition"
               >
                 <Lock className="w-4 h-4" />
               </button>
