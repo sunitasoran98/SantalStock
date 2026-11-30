@@ -189,19 +189,6 @@ export default function App() {
   useEffect(() => {
     fetchState();
   }, [fetchState]);
-  const [sabadPhotos, setSabadPhotos] = useState<{ img: string; title: string; text?: string }[]>([]);
-  useEffect(() => {
-    fetch('https://santalsabad.pages.dev/slides.json', { cache: 'no-cache' })
-      .then((r) => (r.ok ? r.json() : []))
-      .then((d: { img: string; title: string; text?: string; ext?: number }[]) =>
-        setSabadPhotos(
-          (Array.isArray(d) ? d : [])
-            .filter((x) => x && x.img && !x.ext && !x.img.startsWith('data:') && !x.img.includes('santalstock.pages.dev'))
-            .map((x) => ({ ...x, img: /^https?:/.test(x.img) ? x.img : 'https://santalsabad.pages.dev/' + x.img.replace(/^\.?\//, '') })),
-        ),
-      )
-      .catch(() => setSabadPhotos([]));
-  }, []);
   useFingerprintBackfill(user?.role === 'admin', assets, fetchState);
 
   useEffect(() => {
@@ -646,21 +633,6 @@ export default function App() {
             <h2 className="dm text-[30px] text-[#011f43] mb-4">{tr(lang, 'newest')}</h2>
             {renderMasonry(newest)}
           </section>
-
-          {/* SantalSabad photos (synced) */}
-          {sabadPhotos.length > 0 && (
-            <section className="wrap py-8">
-              <h2 className="dm text-[30px] text-[#011f43] mb-4">SantalSabad से फ़ोटो</h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-                {sabadPhotos.slice(0, 24).map((p, i) => (
-                  <a key={p.img + i} href="https://santalsabad.pages.dev/" target="_blank" rel="noopener" className="block rounded-lg overflow-hidden border border-[#d6deeb] bg-white no-underline">
-                    <img src={p.img} alt={p.title} loading="lazy" decoding="async" className="w-full h-40 object-cover" />
-                    <div className="px-2 py-1.5 text-[13px] text-[#011f43] truncate">{p.title}</div>
-                  </a>
-                ))}
-              </div>
-            </section>
-          )}
 
           {/* Contributor CTA Banner */}
           {(siteConfig.ctaBanner.visible || adminMode) && (

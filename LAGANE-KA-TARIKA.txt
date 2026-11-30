@@ -1,6 +1,7 @@
-SantalStock update (30 Nov 2026)
+SantalStock update 3
 
-1. functions/api/[[path]].ts aur src/App.tsx ko apne SantalStock folder mein replace karein.
-2. push-santalstock.bat chalayein. GitHub Action build karke Cloudflare par deploy karega.
-
-Naya: /api/public/photos (SantalSabad ke liye approved photos ki list), aur home page par 'SantalSabad se photo' section.
+In 3 files ko SantalStock folder mein replace kijiye:
+- src/components/Header.tsx
+- src/App.tsx
+- functions/api/[[path]].ts
+Phir push-santalstock.bat chalaiye (pehle GitHub mein Cloudflare token theek hona chahiye).
