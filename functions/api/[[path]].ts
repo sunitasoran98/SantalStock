@@ -865,6 +865,18 @@ async function handleRequest(context: CfContext): Promise<Response> {
     return serveImage(env, `full/${id}.jpg`, false);
   }
 
+  // Public photo list for SantalSabad sync (approved photos only, preview URLs only).
+  if (method === 'GET' && pathname === '/api/public/photos') {
+    const photos = getCatalog(db, null).map((a) => {
+      let img = a.prevUrl || '';
+      if (img.startsWith('data:')) img = `/api/img/prev/${a.id}.jpg`;
+      if (!img && a.pid) img = `https://picsum.photos/id/${a.pid}/1200/${Math.round(((a.h || 800) * 1200) / (a.w || 1200))}`;
+      if (img.startsWith('/')) img = url.origin + img;
+      return { id: a.id, title: a.title, by: a.by || a.contributor || '', img, date: a.date || '', src: a.src || '' };
+    }).filter((p) => p.img);
+    return json({ photos }, 200, { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=60' });
+  }
+
   /* ================= AUTH ROUTES ================= */
   // Open in browser: /api/email-status  -> shows which email settings this deploy can see (never the values).
   if (method === 'GET' && pathname === '/api/email-status') {
