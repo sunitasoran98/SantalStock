@@ -103,7 +103,7 @@ export function Header({
       }`}
     >
       <div
-        className={`wrap flex items-center justify-between gap-4 flex-wrap lg:flex-nowrap ${
+        className={`wrap flex items-center justify-between gap-x-4 gap-y-3 flex-wrap ${
           isCompact ? 'py-3.5' : 'pt-7 pb-4'
         }`}
       >
@@ -157,7 +157,7 @@ export function Header({
 
         {/* Mini Search on sub-pages */}
         {isCompact && (
-          <div className="flex-1 min-w-[260px] max-w-[600px] mx-2 order-3 lg:order-none w-full lg:w-auto">
+          <div className="order-3 basis-full w-full max-w-[720px] mx-auto">
             <SearchCapsule
               lang={lang}
               siteConfig={siteConfig}
@@ -173,7 +173,7 @@ export function Header({
         )}
 
         {/* Circular Tool Icons */}
-        <nav className="hdr-tip flex items-center gap-1.5 sm:gap-2.5 xl:gap-4 shrink-0 flex-wrap justify-end max-w-full">
+        <nav className="hdr-tip flex items-center gap-1.5 sm:gap-2 xl:gap-3 min-w-0 flex-1 flex-wrap justify-end max-w-full">
           <InstallButton />
           <button
             type="button"
