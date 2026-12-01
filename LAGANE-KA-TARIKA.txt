@@ -1,6 +1,7 @@
-SantalStock update 6 (isme update 5 bhi shamil hai)
+SantalStock update 7 (isme update 5 aur 6 bhi shamil hain)
 
-2 file replace kijiye:
+3 file replace kijiye:
+- src/index.css
 - src/components/Header.tsx
 - src/components/TextReader.tsx
 Phir push-santalstock.bat chalaiye. 2 minute baad Ctrl+Shift+R.

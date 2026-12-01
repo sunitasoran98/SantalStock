@@ -39,8 +39,10 @@ body {
 
 .wrap {
   max-width: 1240px;
-  margin: auto;
-  padding: 0 20px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
 /* Watermark overlay on stock previews */
