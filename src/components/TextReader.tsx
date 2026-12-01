@@ -241,7 +241,7 @@ export function TextReader({ lang, onChangeLang, externalText, toast }: TextRead
     <div className="noprint">
       {/* One floating dock, stacked top to bottom: [Home ▲] [reader] [settings] [feedback] [End ▼] */}
       <div
-        className="fixed right-2 sm:right-4 bottom-3 sm:bottom-5 z-40 transition-transform duration-150 flex flex-col items-center gap-0.5 px-1 py-1.5 rounded-full bg-gradient-to-b from-[#14958a] to-[#0f766e] backdrop-blur text-white shadow-[0_12px_32px_-10px_rgba(15,118,110,0.65)] ring-1 ring-white/20"
+        className="fixed right-2 sm:right-4 bottom-3 sm:bottom-5 z-40 transition-transform duration-150 flex flex-col items-center gap-0.5 px-1 py-1.5 rounded-full bg-white/90 backdrop-blur border border-[#d9dbe1] text-[#011f43] shadow-[0_10px_28px_-12px_rgba(1,31,67,0.35)]"
         style={{ marginBottom: 'env(safe-area-inset-bottom)', transform: lift ? `translateY(-${lift}px)` : undefined }}
         role="toolbar"
         aria-orientation="vertical"
@@ -252,12 +252,12 @@ export function TextReader({ lang, onChangeLang, externalText, toast }: TextRead
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label={tr(lang, 'pgTop')}
           title={`${tr(lang, 'pgTop')} · Home`}
-          className="w-10 py-1 rounded-full flex flex-col items-center leading-none text-[9.5px] font-bold tracking-wide cursor-pointer hover:bg-white/15 transition"
+          className="w-10 py-1 rounded-full flex flex-col items-center leading-none text-[9.5px] font-bold tracking-wide cursor-pointer text-[#1d4ed8] hover:bg-[#e0f2fe] active:bg-[#2563eb] active:text-white transition"
         >
-          <ChevronUp className="w-4 h-4 text-[#fff1b8]" strokeWidth={2.75} aria-hidden />
+          <ChevronUp className="w-4 h-4" strokeWidth={2.75} aria-hidden />
           Home
         </button>
-        <span className="h-px w-5 bg-white/25" aria-hidden />
+        <span className="h-px w-5 bg-[#d9dbe1]" aria-hidden />
         <button
           type="button"
           onClick={() => (state === 'play' ? pause() : startReading())}
@@ -265,11 +265,11 @@ export function TextReader({ lang, onChangeLang, externalText, toast }: TextRead
           title={`${tr(lang, 'reader')} · ${state === 'play' ? tr(lang, 'pause') : tr(lang, 'listen')}`}
           aria-pressed={state === 'play'}
           className={`relative w-9 h-9 rounded-full flex items-center justify-center cursor-pointer transition ${
-            state === 'play' ? 'bg-[#d6262f] text-white' : 'hover:bg-white/15 text-[#fff1b8]'
+            state === 'play' ? 'bg-[#0f766e] text-white' : 'text-[#0f766e] hover:bg-[#e0f2fe]'
           }`}
         >
           {state === 'play' ? <Pause className="w-4 h-4" aria-hidden /> : <ReaderMark className="w-[18px] h-[18px]" />}
-          {state === 'paused' && <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[#ffd479]" aria-hidden />}
+          {state === 'paused' && <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[#f59e0b]" aria-hidden />}
         </button>
         <button
           type="button"
@@ -277,7 +277,7 @@ export function TextReader({ lang, onChangeLang, externalText, toast }: TextRead
           aria-label={tr(lang, 'reader')}
           aria-expanded={open}
           title={tr(lang, 'reader')}
-          className={`w-9 h-8 rounded-full flex items-center justify-center cursor-pointer transition text-white ${open ? 'bg-white/25' : 'hover:bg-white/15'}`}
+          className={`w-9 h-8 rounded-full flex items-center justify-center cursor-pointer transition ${open ? 'bg-[#4f46e5] text-white' : 'text-[#4f46e5] hover:bg-[#e0f2fe]'}`}
         >
           <Settings2 className="w-4 h-4" aria-hidden />
         </button>
@@ -286,20 +286,20 @@ export function TextReader({ lang, onChangeLang, externalText, toast }: TextRead
           onClick={openFeedback}
           aria-label="Suggestion / Feedback"
           title="Suggestion / Feedback"
-          className="w-9 h-8 rounded-full flex items-center justify-center cursor-pointer hover:bg-white/15 text-[#ffd6d9] transition"
+          className="w-9 h-8 rounded-full flex items-center justify-center cursor-pointer text-[#e11d48] hover:bg-[#e0f2fe] active:bg-[#e11d48] active:text-white transition"
         >
           <MessageSquarePlus className="w-4 h-4" aria-hidden />
         </button>
-        <span className="h-px w-5 bg-white/25" aria-hidden />
+        <span className="h-px w-5 bg-[#d9dbe1]" aria-hidden />
         <button
           type="button"
           onClick={() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' })}
           aria-label={tr(lang, 'pgEnd')}
           title={`${tr(lang, 'pgEnd')} · End`}
-          className="w-10 py-1 rounded-full flex flex-col items-center leading-none text-[9.5px] font-bold tracking-wide cursor-pointer hover:bg-white/15 transition"
+          className="w-10 py-1 rounded-full flex flex-col items-center leading-none text-[9.5px] font-bold tracking-wide cursor-pointer text-[#1d4ed8] hover:bg-[#e0f2fe] active:bg-[#2563eb] active:text-white transition"
         >
           End
-          <ChevronDown className="w-4 h-4 text-[#fff1b8]" strokeWidth={2.75} aria-hidden />
+          <ChevronDown className="w-4 h-4" strokeWidth={2.75} aria-hidden />
         </button>
       </div>
 
