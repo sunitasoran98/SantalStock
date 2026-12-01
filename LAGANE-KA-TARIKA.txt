@@ -1,6 +1,8 @@
-SantalStock update 7 (isme update 5 aur 6 bhi shamil hain)
+SantalStock update 8 (isme update 5, 6, 7 bhi shamil hain)
 
-3 file replace kijiye:
+Agar update-7 pehle hi push kar diya hai to sirf src/main.tsx replace kijiye.
+Warna ye 4 file replace kijiye:
+- src/main.tsx
 - src/index.css
 - src/components/Header.tsx
 - src/components/TextReader.tsx
