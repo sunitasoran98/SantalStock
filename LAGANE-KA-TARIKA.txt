@@ -1,8 +1,5 @@
-SantalStock update 4
+SantalStock update 5
 
-In 4 files ko SantalStock folder mein replace kijiye:
+Sirf 1 file replace kijiye:
 - src/components/Header.tsx
-- src/components/InstallButton.tsx
-- src/App.tsx
-- functions/api/[[path]].ts
-Phir push-santalstock.bat chalaiye (pehle GitHub mein Cloudflare token theek hona chahiye).
+Phir push-santalstock.bat chalaiye. 2 minute baad Ctrl+Shift+R.
