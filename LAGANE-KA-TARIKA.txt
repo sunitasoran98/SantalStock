@@ -1,9 +1,13 @@
-SantalStock update 8 (isme update 5, 6, 7 bhi shamil hain)
+SantalStock update 9 (isme update 5, 6, 7, 8 bhi shamil hain)
 
-Agar update-7 pehle hi push kar diya hai to sirf src/main.tsx replace kijiye.
-Warna ye 4 file replace kijiye:
-- src/main.tsx
-- src/index.css
-- src/components/Header.tsx
-- src/components/TextReader.tsx
-Phir push-santalstock.bat chalaiye. 2 minute baad Ctrl+Shift+R.
+Naya: upar 'सूचना NEW' photo ticker. Badge dabane par 3 vikalp
+(नई फ़ोटो / कैप्शन सुधार / फ़ोटो हटाएँ) jo feedback form usi category ke saath kholte hain.
+Ticker ka ईमेल link site ke Contact email (Admin settings) par jata hai.
+
+Lagane ka tarika:
+1. Is zip ki saari files apne SantalStock folder mein usi jagah daaliye
+   (src/... paths same rakhiye, purani files replace ho jayengi).
+2. push-santalstock.bat chalaiye.
+   (Ya GitHub sunitasoran98/SantalStock par Add file > Upload files, src folder ke saath, Commit.)
+3. GitHub Action khud Cloudflare par deploy karega (2-4 minute).
+4. Site kholkar Ctrl+Shift+R dabaiye.

@@ -1,15 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { Bug, Camera, CheckCircle2, Copy, Lightbulb, Mail, MessageSquareHeart, Phone, Send, Star, User as UserIcon, X } from 'lucide-react';
+import { Bug, Camera, CheckCircle2, Copy, ImagePlus, Lightbulb, Mail, PencilLine, Trash2, MessageSquareHeart, Phone, Send, Star, User as UserIcon, X } from 'lucide-react';
 import { api } from '../lib/api';
 
 /** Open from anywhere: window.dispatchEvent(new Event('ss-feedback')) */
-export const openFeedback = () => window.dispatchEvent(new Event('ss-feedback'));
+export const openFeedback = (kind?: string) => window.dispatchEvent(new CustomEvent('ss-feedback', { detail: kind }));
 
 const KINDS = [
   { k: 'Suggestion', Icon: Lightbulb, on: 'bg-[#fff4d6] border-[#f5c451] text-[#8a5a00]', ic: 'text-[#d99a00]' },
   { k: 'Feedback', Icon: MessageSquareHeart, on: 'bg-[#e8f0ff] border-[#9cbcf0] text-[#174ea6]', ic: 'text-[#1f6fd1]' },
   { k: 'Problem', Icon: Bug, on: 'bg-[#ffe9ec] border-[#f4a3ab] text-[#a3141c]', ic: 'text-[#d6262f]' },
   { k: 'Photo request', Icon: Camera, on: 'bg-[#e6f6ef] border-[#9fd9b8] text-[#11643a]', ic: 'text-[#1b8a4b]' },
+  { k: 'New photo', Icon: ImagePlus, on: 'bg-[#e6f6ef] border-[#9fd9b8] text-[#11643a]', ic: 'text-[#1b8a4b]' },
+  { k: 'Photo correction', Icon: PencilLine, on: 'bg-[#e8f0ff] border-[#9cbcf0] text-[#174ea6]', ic: 'text-[#1f6fd1]' },
+  { k: 'Photo removal', Icon: Trash2, on: 'bg-[#ffe9ec] border-[#f4a3ab] text-[#a3141c]', ic: 'text-[#d6262f]' },
 ] as const;
 
 const PROFILE_KEY = 'ss_fb_profile';
@@ -37,7 +40,10 @@ export function FeedbackModal({ toast }: { toast: (m: string) => void }) {
   const [ticket, setTicket] = useState('');
 
   useEffect(() => {
-    const on = () => {
+    const on = (e: Event) => {
+      const want = (e as CustomEvent<string | undefined>).detail;
+      const hit = KINDS.find((x) => x.k === want);
+      if (hit) setKind(hit.k);
       setTicket('');
       setErr('');
       setOpen(true);
@@ -163,7 +169,7 @@ export function FeedbackModal({ toast }: { toast: (m: string) => void }) {
             onChange={(e) => setMessage(e.target.value)}
             rows={4}
             maxLength={2000}
-            placeholder={kind === 'Problem' ? 'What went wrong? Which page?' : kind === 'Photo request' ? 'Which photo do you need? Place, subject, use…' : 'Write your idea or feedback…'}
+            placeholder={kind === 'Problem' ? 'What went wrong? Which page?' : kind === 'Photo request' ? 'Which photo do you need? Place, subject, use…' : kind === 'New photo' ? 'फ़ोटो किस बारे में है? जगह, विषय, और फ़ोटो का लिंक (Drive/Photos)…' : kind === 'Photo correction' ? 'फ़ोटो का लिंक या ID, और सही नाम / जगह / कैप्शन…' : kind === 'Photo removal' ? 'फ़ोटो का लिंक या ID, और हटाने का कारण…' : 'Write your idea or feedback…'}
             className="w-full border border-[#d9dfe8] rounded-xl px-3 py-2.5 pb-6 text-sm outline-none transition focus:border-[#1f6fd1] focus:ring-4 focus:ring-[#1f6fd1]/10 resize-y"
           />
           <span className="absolute right-3 bottom-2.5 text-[10.5px] text-[#8a93a6] tabular-nums">{message.length}/2000</span>

@@ -13,6 +13,7 @@ import { api, getToken, setToken } from './lib/api';
 import { useFingerprintBackfill } from './lib/fpBackfill';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { PhotoTicker } from './components/PhotoTicker';
 import { SearchCapsule } from './components/SearchCapsule';
 import { PhotoTile } from './components/PhotoTile';
 import { TextReader } from './components/TextReader';
@@ -1605,6 +1606,7 @@ export default function App() {
         toast={toast}
       />
 
+      <PhotoTicker email={siteConfig.contact.email} toast={toast} />
       <main className="flex-1">
         <React.Suspense
           fallback={

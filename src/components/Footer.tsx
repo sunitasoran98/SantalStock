@@ -136,7 +136,7 @@ export function Footer({ lang, onChangeLang, siteConfig, adminMode, onAdminEdit,
             </select>
             <button
               type="button"
-              onClick={openFeedback}
+              onClick={() => openFeedback()}
               className="inline-flex items-center gap-1.5 bg-white text-[#011f43] border border-[#c5cfe0] rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer hover:border-[#d6262f] hover:text-[#d6262f] transition-colors"
             >
               <MessageSquarePlus className="w-3.5 h-3.5 text-[#e0730f]" aria-hidden /> Suggestion / Feedback

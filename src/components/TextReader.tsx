@@ -283,7 +283,7 @@ export function TextReader({ lang, onChangeLang, externalText, toast }: TextRead
         </button>
         <button
           type="button"
-          onClick={openFeedback}
+          onClick={() => openFeedback()}
           aria-label="Suggestion / Feedback"
           title="Suggestion / Feedback"
           className="w-9 h-8 rounded-full flex items-center justify-center cursor-pointer text-[#e11d48] hover:bg-[#e0f2fe] active:bg-[#e11d48] active:text-white transition"
