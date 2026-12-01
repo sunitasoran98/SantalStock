@@ -28,22 +28,34 @@ export function PhotoTicker({ email, toast }: { email: string; toast: (m: string
 
   useEffect(() => {
     if (hidden) return;
-    let x = 0, started = false, last = 0, raf = 0;
+    // Smooth: widths are measured once and on resize (not every frame), the loop sleeps while the bar is off-screen.
+    let x = 0, started = false, last = 0, raf = 0, W = 0, T = 0, onScreen = true;
+    const measure = () => { if (vp.current) W = vp.current.clientWidth; if (tt.current) T = tt.current.offsetWidth; };
+    measure();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    if (ro) { if (vp.current) ro.observe(vp.current); if (tt.current) ro.observe(tt.current); }
     const step = (t: number) => {
+      raf = 0;
       const dt = last ? Math.min(t - last, 50) : 16;
       last = t;
-      const v = vp.current, el = tt.current;
-      if (v && el && !hold.current && !stopRef.current) {
-        const W = v.clientWidth, T = el.offsetWidth;
+      const el = tt.current;
+      if (el && !hold.current && !stopRef.current) {
         if (!started) { x = W; started = true; }
         x -= dt * 0.06;
         if (x < -T) x = W;
-        el.style.transform = `translateX(${x}px)`;
+        el.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
       }
-      raf = requestAnimationFrame(step);
+      if (onScreen) raf = requestAnimationFrame(step);
     };
+    const io = typeof IntersectionObserver !== 'undefined' && vp.current
+      ? new IntersectionObserver(([en]) => {
+          onScreen = en.isIntersecting;
+          if (onScreen && !raf) { last = 0; raf = requestAnimationFrame(step); }
+        })
+      : null;
+    if (io && vp.current) io.observe(vp.current);
     raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    return () => { if (raf) cancelAnimationFrame(raf); ro?.disconnect(); io?.disconnect(); };
   }, [hidden]);
 
   useEffect(() => {

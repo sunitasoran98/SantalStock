@@ -573,7 +573,7 @@ export function CartCheckoutPage({
                     <tr key={`${c.id}-${c.lic}-${c.size}`} className="border-b border-[#e5e8ef]">
                       <td className="py-3">
                         <div className="flex items-center gap-2.5">
-                          <img src={thumbUrl(a, 180)} alt={a.title} className="w-20 h-14 object-cover rounded" />
+                          <img loading="lazy" decoding="async" src={thumbUrl(a, 180)} alt={a.title} className="w-20 h-14 object-cover rounded" />
                           <div>
                             <a href={`#/asset/${a.id}`} onClick={(e) => { e.preventDefault(); onNavigate(`#/asset/${a.id}`); }} className="font-bold text-[#011f43]">{a.title}</a>
                             <div className="text-xs text-[#5c6170]">{a.id}</div>
@@ -865,7 +865,7 @@ export function OrderCertInvoicePage({
                     <tr key={i.key} className="border-b border-[#e5e8ef]">
                       <td className="py-3">
                         <div className="flex items-center gap-2.5">
-                          {a && <img src={thumbUrl(a, 180)} alt={i.title} className="w-20 h-14 object-cover rounded" />}
+                          {a && <img loading="lazy" decoding="async" src={thumbUrl(a, 180)} alt={i.title} className="w-20 h-14 object-cover rounded" />}
                           <div><b>{i.title}</b><div className="text-xs text-[#5c6170]">{i.id}</div></div>
                         </div>
                       </td>
@@ -920,7 +920,7 @@ export function OrderCertInvoicePage({
               <tr className="border-b"><th className="text-left py-2">License key</th><td><span className="font-mono text-base bg-[#f3f4f8] px-2.5 py-1 rounded">{item.key}</span></td></tr>
               <tr className="border-b"><th className="text-left py-2">Licensee</th><td>{item.licensee}</td></tr>
               <tr className="border-b"><th className="text-left py-2">Purchased by</th><td>{order.bill.name} ({order.bill.email})</td></tr>
-              <tr className="border-b"><th className="text-left py-2">Asset</th><td>{item.title} — ID {item.id}{asset && <img src={thumbUrl(asset, 240)} alt={item.title} className="w-40 rounded mt-2" />}</td></tr>
+              <tr className="border-b"><th className="text-left py-2">Asset</th><td>{item.title} — ID {item.id}{asset && <img loading="lazy" decoding="async" src={thumbUrl(asset, 240)} alt={item.title} className="w-40 rounded mt-2" />}</td></tr>
               <tr className="border-b"><th className="text-left py-2">Intended use</th><td>{item.use}</td></tr>
               <tr className="border-b"><th className="text-left py-2">Order / Date</th><td>{order.id} · {new Date(order.date).toLocaleDateString('en-IN')}</td></tr>
               <tr><th className="text-left py-2">Term / Territory</th><td>Perpetual · Worldwide · Non-exclusive · Non-transferable</td></tr>

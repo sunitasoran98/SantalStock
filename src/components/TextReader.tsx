@@ -241,7 +241,7 @@ export function TextReader({ lang, onChangeLang, externalText, toast }: TextRead
     <div className="noprint">
       {/* One floating dock, stacked top to bottom: [Home ▲] [reader] [settings] [feedback] [End ▼] */}
       <div
-        className="fixed right-2 sm:right-4 bottom-3 sm:bottom-5 z-40 transition-transform duration-150 flex flex-col items-center gap-0.5 px-1 py-1.5 rounded-full bg-white/90 backdrop-blur border border-[#d9dbe1] text-[#011f43] shadow-[0_10px_28px_-12px_rgba(1,31,67,0.35)]"
+        className="fixed right-2 sm:right-4 bottom-3 sm:bottom-5 z-40 transition-transform duration-150 flex flex-col items-center gap-0.5 px-1 py-1.5 rounded-full bg-white border border-[#d9dbe1] text-[#011f43] shadow-[0_10px_28px_-12px_rgba(1,31,67,0.35)]"
         style={{ marginBottom: 'env(safe-area-inset-bottom)', transform: lift ? `translateY(-${lift}px)` : undefined }}
         role="toolbar"
         aria-orientation="vertical"
@@ -304,7 +304,7 @@ export function TextReader({ lang, onChangeLang, externalText, toast }: TextRead
       </div>
 
       {open && (
-        <div className="fixed right-[60px] sm:right-[72px] bottom-3 sm:bottom-5 z-40 bg-white/95 backdrop-blur border border-[#d9dbe1] rounded-2xl shadow-[0_24px_48px_-16px_rgba(1,31,67,0.45)] p-4 w-[300px] max-w-[calc(100vw-32px)]">
+        <div className="fixed right-[60px] sm:right-[72px] bottom-3 sm:bottom-5 z-40 bg-white border border-[#d9dbe1] rounded-2xl shadow-[0_24px_48px_-16px_rgba(1,31,67,0.45)] p-4 w-[300px] max-w-[calc(100vw-32px)]">
           <div className="flex items-center justify-between mb-2">
             <h4 className="m-0 font-bold text-sm text-[#011f43] flex items-center gap-2"><span className="w-7 h-7 rounded-lg bg-[#011f43] text-white flex items-center justify-center"><ReaderMark className="w-4.5 h-4.5" active={state === 'play'} /></span> {tr(lang, 'reader')}</h4>
             <button

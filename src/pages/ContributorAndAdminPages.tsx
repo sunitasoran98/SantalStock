@@ -372,7 +372,7 @@ export function ContributorPage({
                   <tr key={a.id} className="border-b border-[#e5e8ef]">
                     <td className="py-2.5">
                       <div className="flex items-center gap-2.5">
-                        <img src={thumbUrl(a, 200)} alt={a.title} className="w-20 h-14 object-cover rounded" />
+                        <img loading="lazy" decoding="async" src={thumbUrl(a, 200)} alt={a.title} className="w-20 h-14 object-cover rounded" />
                         <div>
                           <a href={`#/asset/${a.id}`} onClick={(e) => { e.preventDefault(); onNavigate(`#/asset/${a.id}`); }} className="font-bold text-[#011f43]">{a.title}</a>
                           <div className="text-xs text-[#5c6170]">{a.id} · {a.date}</div>
@@ -681,7 +681,7 @@ export function AdminDashboard({
                   <tr key={a.id} className="border-b border-[#e5e8ef]">
                     <td className="py-2">
                       <div className="flex items-center gap-2">
-                        <img src={thumbUrl(a, 180)} alt={a.title} className="w-16 h-11 object-cover rounded" />
+                        <img loading="lazy" decoding="async" src={thumbUrl(a, 180)} alt={a.title} className="w-16 h-11 object-cover rounded" />
                         <code className="text-xs">{a.id}</code>
                       </div>
                     </td>

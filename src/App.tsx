@@ -965,7 +965,7 @@ export default function App() {
                         <tr key={i.key} className="border-b border-[#e5e8ef]">
                           <td className="py-2.5">
                             <div className="flex items-center gap-2.5">
-                              {a && <img src={thumbUrl(a, 180)} alt={i.title} className="w-20 h-14 object-cover rounded" />}
+                              {a && <img loading="lazy" decoding="async" src={thumbUrl(a, 180)} alt={i.title} className="w-20 h-14 object-cover rounded" />}
                               <b>{i.title}</b>
                             </div>
                           </td>
